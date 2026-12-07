@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guía interactiva y simulador del BAJETON BJ-9000.">
+<title>Talkie · Guía del BJ-9000</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="identity"><span class="mark" aria-hidden="true">▥</span><div><strong>Talkie</strong><small>BAJETON BJ-9000</small></div></div><div class="top-right"><span class="status">Modo simulación</span><button id="reset">Reiniciar práctica</button></div></header>
+<main>
+  <section class="intro"><h1>Aprende a usar tu walkie</h1><p>Pulsa los controles del equipo virtual. Mira qué cambia en la pantalla y consulta la explicación al lado.</p></section>
+  <div class="workspace">
+    <section class="bench" aria-label="Walkie interactivo">
+      <header class="section-head"><h2>Equipo virtual</h2><span>◇ Controles interactivos</span></header>
+      <div class="device">
+        <div class="hardware" aria-label="Parte superior, vista de frente">
+          <button data-key="power" class="volume-knob" aria-label="Interruptor de encendido/perilla de volumen, a la izquierda">Encendido<br>y volumen</button>
+          <button data-key="channel" class="channel-knob" aria-label="Perilla de canal, en el centro">Perilla<br>de canal</button>
+          <button data-key="antenna" class="antenna" aria-label="Antena, a la derecha"><span>Antena</span></button>
+        </div>
+        <div class="radio">
+          <div class="radio-brand">BJ<span>–9000</span><button id="indicator" data-key="indicator" aria-label="Luz indicadora, apagada"><i aria-hidden="true"></i> Luz indicadora</button></div>
+          <div id="screen" class="screen" aria-label="Pantalla del walkie"></div>
+          <div class="function-keys">
+            <button data-key="ok">OK</button><button data-key="up" aria-label="Arriba">▲</button><button data-key="back" class="orange" aria-label="Volver">↶</button>
+            <button data-key="left" aria-label="Izquierda">◀</button><span class="dpad-center" aria-hidden="true">●</span><button data-key="right" aria-label="Derecha">▶</button>
+            <button data-key="abc">A/B/C</button><button data-key="down" aria-label="Abajo">▼</button><button data-key="vm">V/M</button>
+          </div>
+          <div class="number-keys" id="number-keys" aria-label="Teclado numérico"></div>
+          <div class="speaker" aria-hidden="true"></div>
+          <div class="side" aria-label="Lateral izquierdo, de arriba abajo">
+            <div class="side-pair textured">
+              <button data-key="ptt-A" aria-label="Botón PPT A, grande y rugoso"><span>1</span> PPT A</button>
+              <button data-key="ptt-B" aria-label="Botón PPT B, pequeño y rugoso"><span>2</span> PPT B</button>
+            </div>
+            <div class="side-pair smooth">
+              <button data-key="ptt-C" aria-label="Botón C de PPT, liso superior"><span>3</span> PPT C</button>
+              <button data-key="side" aria-label="Tecla lateral 2, liso inferior"><span>4</span> Lateral 2</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bench-footer"><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="10" value="4"><output id="volume-value" for="volume">4/10</output></div>
+    </section>
+    <aside class="guide">
+      <section class="card feedback" aria-live="polite">
+        <div class="caption"><span>▣</span> En la pantalla</div>
+        <h2 id="action-title">Tres líneas, una seleccionada</h2>
+        <p id="action-text">A, B y C muestran tres canales. El fondo resaltado señala la línea que estás manejando.</p>
+        <div class="current"><span>Estado actual</span><strong id="current">A · Canal 007 · 145.70000 MHz</strong></div>
+      </section>
+      <section class="card">
+        <h2>Pruebas guiadas</h2>
+        <div class="lesson-list" id="lessons"></div>
+        <div id="lesson-step" class="lesson-step" hidden aria-live="polite">
+          <div class="lesson-progress"><span id="step-count"></span><progress id="step-progress"></progress></div>
+          <div class="step-cue"><kbd id="step-key" hidden></kbd><span id="step-instruction"></span></div>
+        </div>
+        <p id="lesson-hardware" class="lesson-hardware" hidden></p>
+      </section>
+      <section class="card">
+        <h2>Estado del receptor</h2>
+        <div class="meters"><label>Señal simulada <meter id="signal" min="0" max="10" value="0">0 de 10</meter></label><label>Umbral de apertura <meter id="squelch" min="0" max="9" value="3">3 de 9</meter></label></div>
+        <p id="reception-status" class="reception-status">En espera · Luz apagada</p>
+        <button id="inject">Simular señal entrante</button>
+      </section>
+    </aside>
+  </div>
+  <section class="catalog keymap" aria-labelledby="keymap-title">
+    <div class="catalog-head"><div><h2 id="keymap-title">Qué hace cada botón</h2><p>Nombres del manual de papel, con el walkie de frente y la pantalla mirando hacia ti.</p></div></div>
+    <div id="keymap-grid" class="catalog-grid"></div>
+  </section>
+  <section class="catalog" aria-labelledby="screen-map-title">
+    <div class="catalog-head"><div><h2 id="screen-map-title">Cómo leer la pantalla</h2><p>Ejemplo de la línea A de tu walkie.</p></div></div>
+    <div class="screen-explainer">
+      <div class="sample-display" aria-label="Línea A, R 4–RV56, canal 007 a 145.70000 megahercios">
+        <span class="sample-active">A</span><strong>R 4–RV56</strong><span>007</span>
+        <span class="sample-freq">145.70000 MHz</span><span class="sample-rssi">RSSI <i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <dl class="sample-labels"><div><dt>A</dt><dd>Línea seleccionada. Cambia con A/B/C.</dd></div><div><dt>007</dt><dd>Número del canal guardado.</dd></div><div><dt>145.70000</dt><dd>Frecuencia de escucha, en MHz.</dd></div><div><dt>RSSI</dt><dd>Fuerza de la señal recibida.</dd></div></dl>
+    </div>
+  </section>
+  <section class="catalog">
+    <div class="catalog-head"><div><h2>Mapa de configuraciones</h2><p>Explora los menús y descubre qué controla cada ajuste.</p></div><label>Buscar un ajuste<input id="search" type="search" placeholder="Ej. escaneo, GPS, potencia"></label></div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+  </section>
+  <footer>Representación didáctica basada en las fotos del equipo y su documentación. Las opciones y los atajos pueden variar según el firmware. El simulador funciona sin conexión al walkie.
+    <a href="https://manuals.plus/ae/1005010678311394">Manual del BJ-9000 y tabla de atajos</a> · <a href="https://bajeton.cn/pages/download">Descargas BAJETON</a> · <a href="https://github.com/pe1hvh/chirp_radtel_rt950pro">Protocolo y mapa de memoria en GitHub</a> · <a href="https://github.com/NathanBarguss/Chirp_Radtel-RT-950-Pro">Controlador experimental CHIRP en GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
